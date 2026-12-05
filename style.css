@@ -1,4 +1,9 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+  box-sizing: border-box;
+}
 
 body {
   font-family: 'Poppins', sans-serif;
@@ -8,15 +13,23 @@ body {
 }
 
 .container {
+  display: flex;
+  align-items: stretch;
   max-width: 1100px;
   margin: 40px auto;
   padding: 0 20px;
 }
 
+/* Painel azul com ilustração e logos */
+
 .painel {
-  float: left;
-  width: 42%;
-  margin-right: 4%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1637b5;
+  padding: 48px 24px 36px;
   text-align: center;
 }
 
@@ -24,22 +37,27 @@ body {
   width: 100%;
   max-width: 400px;
   height: auto;
+  margin: auto 0;
+  object-fit: contain;
 }
 
 .painel .logos {
   width: 100%;
-  max-width: 320px;
+  max-width: 240px;
   height: auto;
-  margin-top: 20px;
+  object-fit: contain;
 }
 
+/* Formulário */
+
 section.formulario {
-  max-width: 450px;
-  margin: 0 auto;
+  flex: 1;
+  max-width: none;
+  margin: 0;
   padding: 50px;
   background-color: white;
   box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
+  border-radius: 0;
   overflow: auto;
 }
 
@@ -126,24 +144,28 @@ small.erro {
   background-color: #e0f0ff;
 }
 
+/* Botões */
+
 .botoes {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: flex-end;
   align-items: center;
   gap: 10px;
   padding: 10px 0;
 }
 
 button {
-  width: 20rem;
+  width: auto;
   max-width: 100%;
   background-color: #0077cc;
   color: white;
-  padding: 12px;
+  padding: 12px 20px;
   border: none;
   border-radius: 10px;
   cursor: pointer;
   font-size: 1rem;
+  font-family: inherit;
 }
 
 button:hover {
@@ -158,34 +180,41 @@ button:hover {
   background-color: #5a6268;
 }
 
-/* Responsivo */
-/* === TABLETS (768px até 1024px) === */
+/* Responsivo: tablets */
 
 @media screen and (max-width: 1024px) {
-  .painel {
-    float: none;
-    width: 100%;
-    margin: 0 auto 50px;
-    text-align: center;
-    height: auto;
-  }
-
-  .painel img {
-    max-width: 400px;
-    height: auto;
+  .container {
+    margin: 30px auto;
   }
 
   section.formulario {
-    margin: 80px auto;
-    padding: 50px;
-    width: 80%;
+    padding: 35px;
+  }
+
+  .painel {
+    padding: 35px 20px;
+  }
+
+  .painel .ilustracao {
+    max-width: 320px;
+  }
+
+  .painel .logos {
+    max-width: 200px;
   }
 }
 
-/* === CELULARES (até 767px) === */
+/* Responsivo: celulares */
+
 @media screen and (max-width: 767px) {
   body {
     padding: 10px;
+  }
+
+  .container {
+    display: block;
+    margin: 10px auto;
+    padding: 0;
   }
 
   .painel {
@@ -193,10 +222,10 @@ button:hover {
   }
 
   section.formulario {
-    margin: 20px auto;
-    padding: 25px;
     width: 100%;
-    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 25px;
+    border-radius: 10px;
   }
 
   h2 {
@@ -209,22 +238,21 @@ button:hover {
   select {
     font-size: 1rem;
   }
-}
 
-/* === MODO HORIZONTAL EM CELULARES (landscape) === */
-
-@media screen and (orientation: landscape) and (max-width: 1024px) {
-  .painel {
-    float: none;
-    width: 40%;
-    margin: 0 auto 30px;
-    height: auto;
+  .botoes {
+    flex-wrap: wrap;
   }
 
+  button {
+    flex: 1;
+  }
+}
+
+/* Modo horizontal em celulares */
+
+@media screen and (orientation: landscape) and (max-width: 767px) {
   section.formulario {
-    width: 90%;
-    margin: 20px auto;
-    padding: 30px;
+    padding: 25px;
   }
 
   h2 {
