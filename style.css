@@ -2,15 +2,22 @@
 
 body {
   font-family: 'Poppins', sans-serif;
-  margin: 0;
+  margin: 40px 20px;
   padding: 0;
   background-color: #f4f4f4;
 }
 
 .container {
-  max-width: 1100px;
-  margin: 40px auto;
-  padding: 0 20px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0, 0);
+  
 }
 
 .painel {
@@ -39,7 +46,6 @@ section.formulario {
   padding: 50px;
   background-color: white;
   box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
   overflow: auto;
 }
 
@@ -177,6 +183,36 @@ button:hover {
   border: 1px solid #E43A12;
 }
 
+section.formulario {
+  flex: 1;
+  max-width: 620px;
+  background-color: #ffffff;
+}
+
+aside.painel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1637b5;
+  padding: 48px 24px 36px;
+}
+
+aside.painel .ilustracao {
+  width: 500px;
+  max-width: 100%;
+  height: auto;
+  margin: auto 0;
+  object-fit: contain
+}
+
+aside.painel .logos {
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
 /* Responsivo */
 /* === TABLETS (768px até 1024px) === */
 
