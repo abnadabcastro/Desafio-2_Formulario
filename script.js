@@ -1,5 +1,103 @@
 
 // =================================
+// VALIDAÇÃO DA DATA DE NASCIMENTO
+// =================================
+
+// Campo data de nascimento
+const nascimento = document.getElementById("nascimento");
+const erroNascimento = document.getElementById("erro-nascimento");
+
+// Função para validar data de nascimento
+function validarNascimento() {
+
+  const valorNascimento = nascimento.value;
+
+  // Verifica se o campo está vazio
+  if (valorNascimento === "") {
+    erroNascimento.textContent = "Campo obrigatório.";
+    return false;
+  }
+
+  // Separa ano, mês e dia (input type="date" entrega no formato AAAA-MM-DD)
+  const partes = valorNascimento.split("-");
+
+  if (partes.length !== 3) {
+    erroNascimento.textContent = "Data de nascimento inválida.";
+    return false;
+  }
+
+  const ano = Number(partes[0]);
+  const mes = Number(partes[1]);
+  const dia = Number(partes[2]);
+
+  // Cria objeto Date no fuso local para checar se a data existe de fato (ex.: evita 31/02)
+  const dataInformada = new Date(ano, mes - 1, dia);
+
+  const dataExiste =
+    dataInformada.getFullYear() === ano &&
+    dataInformada.getMonth() === mes - 1 &&
+    dataInformada.getDate() === dia;
+
+  if (!dataExiste || ano < 1900) {
+    erroNascimento.textContent = "Data de nascimento inválida.";
+    return false;
+  }
+
+  // Compara com a data de hoje (zerando as horas para comparar apenas dia/mês/ano)
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+
+  if (dataInformada > hoje) {
+    erroNascimento.textContent = "Por favor, informe uma data de nascimento igual ou anterior à data atual.";
+    return false;
+  }
+
+  // Data de nascimento válida
+  erroNascimento.textContent = "";
+  return true;
+}
+
+// Verifica a data de nascimento quando a pessoa sai do campo
+nascimento.addEventListener("blur", validarNascimento);
+
+// =================================
+// VALIDAÇÃO DO E-MAIL
+// =================================
+
+// Campo e-mail
+const email = document.getElementById("email");
+const erroEmail = document.getElementById("erro-email");
+
+// Função para validar e-mail
+function validarEmail() {
+
+  const valorEmail = email.value.trim();
+
+  // Verifica se o campo está vazio
+  if (valorEmail === "") {
+    erroEmail.textContent = "Campo obrigatório.";
+    return false;
+  }
+
+  // Verifica formato básico com @ e domínio (ex.: nome@email.com)
+  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!regexEmail.test(valorEmail)) {
+    erroEmail.textContent = "Insira um e-mail válido.";
+    return false;
+  }
+
+  // E-mail válido
+  erroEmail.textContent = "";
+  return true;
+}
+
+// Verifica o e-mail quando a pessoa sai do campo
+email.addEventListener("blur", validarEmail);
+
+
+
+// =================================
 // VALIDAÇÃO DO CPF
 // =================================
 
@@ -136,10 +234,12 @@ formulario.addEventListener("submit", function(event) {
   // Executa as validações
   const cpfValido = validarCPF();
   const telefoneValido = validarTelefone();
+  const emailValido = validarEmail();
+  const nascimentoValido = validarNascimento();
 
   // Verifica se os dois campos estão corretos
-  if (cpfValido && telefoneValido) {
-    alert("CPF e telefone válidos!");
+  if (cpfValido && telefoneValido && nascimentoValido && emailValido) {
+    alert("Todos os campos estão válidos!");
   }
 
 });
