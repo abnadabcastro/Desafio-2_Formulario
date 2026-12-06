@@ -1,5 +1,157 @@
 
 // =================================
+// VALIDAÇÃO DO NOME
+// =================================
+
+// Campo nome
+const nome = document.getElementById("nome");
+const erroNome = document.getElementById("erro-nome");
+
+// Função para validar nome
+function validarNome() {
+
+  const valorNome = nome.value.trim();
+
+  // Verifica se o campo está vazio
+  if (valorNome === "") {
+    erroNome.textContent = "Campo obrigatório.";
+    return false;
+  }
+
+  // Nome preenchido
+  erroNome.textContent = "";
+  return true;
+}
+
+// Verifica o nome quando a pessoa sai do campo
+nome.addEventListener("blur", validarNome);
+
+
+// =================================
+// VALIDAÇÃO DO SEXO
+// =================================
+
+// Campo sexo
+const sexo = document.getElementById("sexo");
+const erroSexo = document.getElementById("erro-sexo");
+
+// Função para validar sexo
+function validarSexo() {
+
+  // Verifica se alguma opção foi selecionada
+  if (sexo.value === "") {
+    erroSexo.textContent = "Selecione uma opção.";
+    return false;
+  }
+
+  // Opção selecionada
+  erroSexo.textContent = "";
+  return true;
+}
+
+// Verifica o sexo quando a pessoa altera a seleção
+sexo.addEventListener("change", validarSexo);
+
+
+// =================================
+// VALIDAÇÃO DA DATA DE NASCIMENTO
+// =================================
+
+// Campo data de nascimento
+const nascimento = document.getElementById("nascimento");
+const erroNascimento = document.getElementById("erro-nascimento");
+
+// Função para validar data de nascimento
+function validarNascimento() {
+
+  const valorNascimento = nascimento.value;
+
+  // Verifica se o campo está vazio
+  if (valorNascimento === "") {
+    erroNascimento.textContent = "Campo obrigatório.";
+    return false;
+  }
+
+  // Separa ano, mês e dia
+  const partes = valorNascimento.split("-");
+
+  if (partes.length !== 3) {
+    erroNascimento.textContent = "Data de nascimento inválida.";
+    return false;
+  }
+
+  const ano = Number(partes[0]);
+  const mes = Number(partes[1]);
+  const dia = Number(partes[2]);
+
+  // Verifica se a data existe de fato
+  const dataInformada = new Date(ano, mes - 1, dia);
+
+  const dataExiste =
+    dataInformada.getFullYear() === ano &&
+    dataInformada.getMonth() === mes - 1 &&
+    dataInformada.getDate() === dia;
+
+  if (!dataExiste || ano < 1900) {
+    erroNascimento.textContent = "Data de nascimento inválida.";
+    return false;
+  }
+
+  // Compara com a data atual
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+
+  if (dataInformada > hoje) {
+    erroNascimento.textContent = "Por favor, informe uma data de nascimento igual ou anterior à data atual.";
+    return false;
+  }
+
+  // Data de nascimento válida
+  erroNascimento.textContent = "";
+  return true;
+}
+
+// Verifica a data quando a pessoa sai do campo
+nascimento.addEventListener("blur", validarNascimento);
+
+
+// =================================
+// VALIDAÇÃO DO E-MAIL
+// =================================
+
+// Campo e-mail
+const email = document.getElementById("email");
+const erroEmail = document.getElementById("erro-email");
+
+// Função para validar e-mail
+function validarEmail() {
+
+  const valorEmail = email.value.trim();
+
+  // Verifica se o campo está vazio
+  if (valorEmail === "") {
+    erroEmail.textContent = "Campo obrigatório.";
+    return false;
+  }
+
+  // Verifica formato básico do e-mail
+  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!regexEmail.test(valorEmail)) {
+    erroEmail.textContent = "Insira um e-mail válido.";
+    return false;
+  }
+
+  // E-mail válido
+  erroEmail.textContent = "";
+  return true;
+}
+
+// Verifica o e-mail quando a pessoa sai do campo
+email.addEventListener("blur", validarEmail);
+
+
+// =================================
 // VALIDAÇÃO DO CPF
 // =================================
 
@@ -123,6 +275,32 @@ telefone.addEventListener("blur", validarTelefone);
 
 
 // =================================
+// VALIDAÇÃO DOS TERMOS
+// =================================
+
+// Checkbox dos termos
+const termos = document.getElementById("termos");
+const erroTermos = document.getElementById("erro-termos");
+
+// Função para validar os termos
+function validarTermos() {
+
+  // Verifica se os termos foram aceitos
+  if (!termos.checked) {
+    erroTermos.textContent = "Você precisa aceitar os termos para continuar.";
+    return false;
+  }
+
+  // Termos aceitos
+  erroTermos.textContent = "";
+  return true;
+}
+
+// Verifica os termos quando a pessoa marca ou desmarca
+termos.addEventListener("change", validarTermos);
+
+
+// =================================
 // ENVIO DO FORMULÁRIO
 // =================================
 
@@ -133,13 +311,26 @@ formulario.addEventListener("submit", function(event) {
   // Impede a página de recarregar
   event.preventDefault();
 
-  // Executa as validações
+  // Executa todas as validações
+  const nomeValido = validarNome();
+  const nascimentoValido = validarNascimento();
   const cpfValido = validarCPF();
+  const sexoValido = validarSexo();
+  const emailValido = validarEmail();
   const telefoneValido = validarTelefone();
+  const termosValidos = validarTermos();
 
-  // Verifica se os dois campos estão corretos
-  if (cpfValido && telefoneValido) {
-    alert("CPF e telefone válidos!");
+  // Verifica se todos os campos estão corretos
+  if (
+    nomeValido &&
+    nascimentoValido &&
+    cpfValido &&
+    sexoValido &&
+    emailValido &&
+    telefoneValido &&
+    termosValidos
+  ) {
+    alert("Todos os campos estão válidos!");
   }
 
 });
