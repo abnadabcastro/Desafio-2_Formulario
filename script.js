@@ -72,7 +72,7 @@ function validarNascimento() {
     return false;
   }
 
-  // Separa ano, mês e dia
+  // Separa ano, mês e dia (input type="date" entrega no formato AAAA-MM-DD)
   const partes = valorNascimento.split("-");
 
   if (partes.length !== 3) {
@@ -84,7 +84,7 @@ function validarNascimento() {
   const mes = Number(partes[1]);
   const dia = Number(partes[2]);
 
-  // Verifica se a data existe de fato
+  // Cria objeto Date no fuso local para checar se a data existe de fato (ex.: evita 31/02)
   const dataInformada = new Date(ano, mes - 1, dia);
 
   const dataExiste =
@@ -97,7 +97,7 @@ function validarNascimento() {
     return false;
   }
 
-  // Compara com a data atual
+  // Compara com a data de hoje (zerando as horas para comparar apenas dia/mês/ano)
   const hoje = new Date();
   hoje.setHours(0, 0, 0, 0);
 
@@ -111,7 +111,7 @@ function validarNascimento() {
   return true;
 }
 
-// Verifica a data quando a pessoa sai do campo
+// Verifica a data de nascimento quando a pessoa sai do campo
 nascimento.addEventListener("blur", validarNascimento);
 
 
@@ -134,7 +134,7 @@ function validarEmail() {
     return false;
   }
 
-  // Verifica formato básico do e-mail
+  // Verifica formato básico com @ e domínio (ex.: nome@email.com)
   const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!regexEmail.test(valorEmail)) {
